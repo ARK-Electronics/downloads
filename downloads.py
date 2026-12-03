@@ -51,6 +51,8 @@ DESCRIPTIONS = {
 
 # Builds shared by direct link for testing; kept off the index pages and manifest, and S3 deletes them after 90 days
 UNLISTED = "dev/"
+# Uploaded by hand from this repo, since the publish roles can't write the site root; not a download, so not listed
+ROBOTS = "robots.txt"
 
 
 def bucket() -> str:
@@ -466,7 +468,7 @@ def build_site(objects: list[dict], sums: dict[str, dict[str, str]], badges: dic
 
 def index() -> None:
     def listed() -> list[dict]:
-        return [o for o in list_objects() if not o["Key"].startswith(UNLISTED)]
+        return [o for o in list_objects() if not o["Key"].startswith(UNLISTED) and o["Key"] != ROBOTS]
 
     def content(objects: list[dict]) -> list[tuple[str, str]]:
         return sorted((o["Key"], o["ETag"]) for o in objects if not generated(o["Key"]))
