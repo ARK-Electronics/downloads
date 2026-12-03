@@ -1,0 +1,5 @@
+# Dev builds are shared by direct link only, and crawlers have no use for the multi-GB Jetson and Pi images.
+User-agent: *
+Disallow: /dev/
+Disallow: /*.tar.gz$
+Disallow: /*.img.xz$

@@ -13,6 +13,7 @@ Tooling for https://downloads.arkelectron.com, an S3 bucket behind CloudFront.
 | `manifest.json` | Every file listed in a `SHA256SUMS`, with its sha256 and size | 60 s |
 | `.../index.html` | Generated folder pages from `page.html`; `aws/dir-index.js` serves them for `<dir>/` | 60 s |
 | `.../<name>.html` | Each listed `<name>.md` rendered, generated with the folder pages, which link it in place of the `.md` | 60 s |
+| `robots.txt` | This repo's `robots.txt`, unlisted. The publish roles can't write it, so after changing it run `put robots.txt robots.txt` with admin credentials | 60 s |
 
 Folders: `firmware/` (private_px4), `jetson/` (ark_jetson_kernel), `pi/` (ark_pi_image), `dev/` (dev builds, below).
 
